@@ -1,0 +1,48 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+int main()
+{
+    int number, randomNumber,shoot = 0;
+    
+    
+    
+    srand(time(NULL));
+    randomNumber = ((std::rand() % 1000 ) + 1);
+    do 
+    {
+    std::cout<<"Enter number 1 to 1000: ";
+    std::cin>>number;
+   
+    if (std::cin.fail())
+    {
+        std::cout << "Wrong number!\n";
+        std::cin.clear();
+       std::cin.ignore(1000, '\n');
+       
+       continue;
+    }
+  shoot ++;
+    if (number < randomNumber)
+    {
+        std::cout << "Too Low \n";
+    }
+    else if (number > randomNumber)
+    {
+        std::cout << "Too high \n";
+    }
+    else  
+    {
+        std::cout << "Congratulations! You guessed the number!\n";
+    }
+    
+    } while (number != randomNumber);
+    
+    
+    
+    std::cout << "Number: " << randomNumber << "\n";
+    std::cout << "Number of attempts: " << shoot << "\n";
+    
+
+    return 0;
+}
